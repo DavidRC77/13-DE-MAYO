@@ -7,6 +7,12 @@ export async function getAllPets(): Promise<IAnimal[]> {
   return (data as IAnimal[]) || [];
 }
 
+export async function getPetById(id: string): Promise<IAnimal | null> {
+  const { data, error } = await supabase.from("pets").select("*").eq("id", id).single();
+  if (error) return null;
+  return (data as IAnimal) || null;
+}
+
 export async function createPet(pet: IAnimal): Promise<IAnimal> {
   const { data, error } = await supabase.from("pets").insert([pet]).select().single();
   if (error) throw error;
