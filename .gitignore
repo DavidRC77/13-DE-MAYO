@@ -1,0 +1,38 @@
+ # Node
+node_modules/
+
+ # Next.js build
+.next/
+out/
+dist/
+
+ # Production env files
+.env
+.env.local
+.env.*.local
+
+ # Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+ # OS files
+.DS_Store
+
+ # IDEs
+.vscode/
+.idea/
+
+ # TypeScript
+tsconfig.tsbuildinfo
+
+ # Testing
+coverage/
+
+ # Database + local dev
+.supabase/
+
+ # Misc
+*.local
