@@ -10,3 +10,10 @@ export interface IAnimal {
   descripcion_problema?: string | null;
   created_at?: string | null;
 }
+
+export interface PetImage {
+  id: string;
+  pet_id: string;
+  image_url: string;
+  created_at: string;
+}

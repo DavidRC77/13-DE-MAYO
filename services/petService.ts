@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import { IAnimal } from "../models/IAnimal";
+import { IAnimal, PetImage } from "../models/IAnimal";
 
 export async function getAllPets(): Promise<IAnimal[]> {
   const { data, error } = await supabase.from("pets").select("*").order("created_at", { ascending: false });
@@ -85,4 +85,35 @@ export async function saveBooking(payload: BookingPayload) {
     owner: ownerCreated,
     tipo: tipoName,
   };
+}
+
+// Image management functions
+export async function getPetImages(petId: string): Promise<PetImage[]> {
+  const { data, error } = await supabase
+    .from("pet_images")
+    .select("*")
+    .eq("pet_id", petId)
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return (data as PetImage[]) || [];
+}
+
+export async function addPetImage(petId: string, imageUrl: string): Promise<PetImage> {
+  const { data, error } = await supabase
+    .from("pet_images")
+    .insert([{ pet_id: petId, image_url: imageUrl }])
+    .select()
+    .single();
+  if (error) throw error;
+  return data as PetImage;
+}
+
+export async function deletePetImage(imageId: string): Promise<void> {
+  const { error } = await supabase.from("pet_images").delete().eq("id", imageId);
+  if (error) throw error;
+}
+
+export async function deletePetImages(petId: string): Promise<void> {
+  const { error } = await supabase.from("pet_images").delete().eq("pet_id", petId);
+  if (error) throw error;
 }

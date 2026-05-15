@@ -12,8 +12,8 @@ function Calendar({ value, onChange }: { value: string; onChange: (v: string) =>
 
   const year = view.getFullYear();
   const month = view.getMonth();
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const DAYS = ["S","M","T","W","T","F","S"];
+  const MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  const DAYS = ["D","L","M","M","J","V","S"];
 
   const firstDay = new Date(year, month, 1).getDay();
   const total = new Date(year, month + 1, 0).getDate();
@@ -92,7 +92,7 @@ function PetCard({ pet, schedule }: { pet: any; schedule?: any }) {
         </div>
         <div className="min-w-0">
           <p className="text-xs font-semibold text-gray-800 truncate">
-            {pet.nombre || "Your Pet"}
+            {pet.nombre || "Tu Mascota"}
           </p>
           <div className="flex flex-wrap gap-1 mt-0.5">
             {pet.raza && (
@@ -120,7 +120,7 @@ function PetCard({ pet, schedule }: { pet: any; schedule?: any }) {
           <div className="flex items-start gap-1.5">
             <span className="mt-px">📅</span>
             <span>
-              {new Date(schedule.fecha + "T00:00:00").toLocaleDateString("en-US", {
+              {new Date(schedule.fecha + "T00:00:00").toLocaleDateString("es-ES", {
                 day: "numeric",
                 month: "long",
                 year: "numeric",
@@ -246,9 +246,9 @@ export default function Page() {
   }
 
   const STEPS = [
-    { num: 1, label: "Booking Details" },
-    { num: 2, label: "Select Date & Time" },
-    { num: 3, label: "Select Payment" },
+    { num: 1, label: "Datos Personales" },
+    { num: 2, label: "Selecciona Fecha y Hora" },
+    { num: 3, label: "Método de Pago" },
   ];
 
   // ── Success screen ──────────────────────────────────────────────────────────
@@ -278,10 +278,10 @@ export default function Page() {
             </div>
           </div>
 
-          <h2 className="text-lg font-bold text-gray-800 mb-2">Booking Confirmed</h2>
+          <h2 className="text-lg font-bold text-gray-800 mb-2">Reserva Confirmada</h2>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Thank you for caring for your pet and trusting our services! Here's your booking
-            information. You can let our receptionist know by showing your booking ID.
+            ¡Gracias por cuidar a tu mascota y confiar en nuestros servicios! Aquí está la información de tu reserva.
+            Puedes mostrar tu ID de reserva en la recepción.
           </p>
 
           {message && (
@@ -292,7 +292,7 @@ export default function Page() {
             onClick={resetForm}
             className="mt-6 w-full bg-[#1B2B5E] hover:bg-[#162449] text-white font-semibold py-2.5 rounded-xl text-sm transition-colors"
           >
-            Book Another Visit
+            Agendar Otra Visita
           </button>
         </div>
       </div>
@@ -308,7 +308,7 @@ export default function Page() {
         <div className="bg-[#1B2B5E] px-6 py-4">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-white font-semibold text-sm tracking-wide">
-              Booking Visit Form
+              Formulario de Reserva de Visita
             </h1>
             <button
               type="button"
@@ -361,49 +361,49 @@ export default function Page() {
             <div className="space-y-5">
               <section>
                 <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-3">
-                  Personal Information
+                  Información Personal
                 </h2>
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="First Name">
+                  <Field label="Nombre">
                     <input
                       value={owner.nombre_dueño}
                       onChange={e => setOwner({ ...owner, nombre_dueño: e.target.value })}
-                      placeholder="First name"
+                      placeholder="Nombre"
                       className={inputCls}
                       required
                     />
                   </Field>
-                  <Field label="Last Name">
+                  <Field label="Apellido">
                     <input
                       value={owner.apellido_dueño}
                       onChange={e => setOwner({ ...owner, apellido_dueño: e.target.value })}
-                      placeholder="Last name"
+                      placeholder="Apellido"
                       className={inputCls}
                     />
                   </Field>
-                  <Field label="Mobile Number">
+                  <Field label="Teléfono">
                     <input
                       value={owner.telefono}
                       onChange={e => setOwner({ ...owner, telefono: e.target.value })}
-                      placeholder="Phone number"
+                      placeholder="Número de teléfono"
                       className={inputCls}
                     />
                   </Field>
-                  <Field label="Email">
+                  <Field label="Correo Electrónico">
                     <input
                       type="email"
                       value={owner.email}
                       onChange={e => setOwner({ ...owner, email: e.target.value })}
-                      placeholder="Email address"
+                      placeholder="Correo electrónico"
                       className={inputCls}
                     />
                   </Field>
                   <div className="col-span-2">
-                    <Field label="Address">
+                    <Field label="Dirección">
                       <input
                         value={owner.direccion}
                         onChange={e => setOwner({ ...owner, direccion: e.target.value })}
-                        placeholder="Full address"
+                        placeholder="Dirección completa"
                         className={inputCls}
                       />
                     </Field>
@@ -413,69 +413,69 @@ export default function Page() {
 
               <section>
                 <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-3">
-                  Pet Information
+                  Información de la Mascota
                 </h2>
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="Pet Name">
+                  <Field label="Nombre de la Mascota">
                     <input
                       value={pet.nombre}
                       onChange={e => setPet({ ...pet, nombre: e.target.value })}
-                      placeholder="Pet name"
+                      placeholder="Nombre de la mascota"
                       className={inputCls}
                       required
                     />
                   </Field>
-                  <Field label="Type">
+                  <Field label="Tipo">
                     <select
                       value={pet.tipo_id}
                       onChange={e => setPet({ ...pet, tipo_id: e.target.value })}
                       className={inputCls}
                       required
                     >
-                      <option value="">Select type</option>
+                      <option value="">Selecciona tipo</option>
                       {types.map(t => (
                         <option key={t.id} value={t.id}>{t.nombre}</option>
                       ))}
                     </select>
                   </Field>
-                  <Field label="Breed">
+                  <Field label="Raza">
                     <input
                       value={pet.raza}
                       onChange={e => setPet({ ...pet, raza: e.target.value })}
-                      placeholder="Breed"
+                      placeholder="Raza"
                       className={inputCls}
                     />
                   </Field>
-                  <Field label="Age">
+                  <Field label="Edad">
                     <input
                       type="number"
                       value={pet.edad}
                       onChange={e => setPet({ ...pet, edad: Number(e.target.value) })}
-                      placeholder="Age (years)"
+                      placeholder="Edad (años)"
                       className={inputCls}
                       min={0}
                     />
                   </Field>
-                  <Field label="Period of Illness">
+                  <Field label="Período de Enfermedad">
                     <select
                       value={pet.periodo_enfermedad}
                       onChange={e => setPet({ ...pet, periodo_enfermedad: e.target.value })}
                       className={inputCls}
                     >
-                      <option value="">Select period</option>
-                      <option>1 day</option>
-                      <option>2 days</option>
-                      <option>3 days</option>
-                      <option>1 week</option>
-                      <option>2 weeks</option>
-                      <option>1 month</option>
+                      <option value="">Selecciona período</option>
+                      <option>1 día</option>
+                      <option>2 días</option>
+                      <option>3 días</option>
+                      <option>1 semana</option>
+                      <option>2 semanas</option>
+                      <option>1 mes</option>
                     </select>
                   </Field>
-                  <Field label="Problem">
+                  <Field label="Problema">
                     <input
                       value={pet.descripcion_problema || ""}
                       onChange={e => setPet({ ...pet, descripcion_problema: e.target.value })}
-                      placeholder="Describe the problem"
+                      placeholder="Describe el problema"
                       className={inputCls}
                     />
                   </Field>
@@ -486,7 +486,7 @@ export default function Page() {
                   <input
                     value={newTypeName}
                     onChange={e => setNewTypeName(e.target.value)}
-                    placeholder="Add new pet type…"
+                    placeholder="Añadir nuevo tipo de mascota…"
                     className="flex-1 px-3 py-1.5 text-xs border border-dashed border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 bg-gray-50 placeholder:text-gray-400"
                     onKeyDown={e => e.key === "Enter" && (e.preventDefault(), handleCreateType())}
                   />
@@ -495,7 +495,7 @@ export default function Page() {
                     onClick={handleCreateType}
                     className="px-3 py-1.5 text-xs bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-lg transition-colors"
                   >
-                    + Add
+                    + Añadir
                   </button>
                 </div>
               </section>
@@ -506,7 +506,7 @@ export default function Page() {
           {step === 2 && (
             <div>
               <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-4">
-                Schedule Date &amp; Time
+                Agendar Fecha y Hora
               </h2>
 
               <div className="flex gap-4">
@@ -522,7 +522,7 @@ export default function Page() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-3">
-                <Field label="Time">
+                <Field label="Hora">
                   <input
                     type="time"
                     value={schedule.hora}
@@ -531,25 +531,25 @@ export default function Page() {
                     required
                   />
                 </Field>
-                <Field label="Clinic">
+                <Field label="Clínica">
                   <select
                     value={schedule.clinic}
                     onChange={e => setSchedule({ ...schedule, clinic: e.target.value })}
                     className={inputCls}
                   >
-                    <option value="">Select clinic</option>
+                    <option value="">Selecciona clínica</option>
                     <option>Pawcare Bintaro</option>
                     <option>Pawcare Downtown</option>
                     <option>Pawcare Uptown</option>
                   </select>
                 </Field>
-                <Field label="Consultation with">
+                <Field label="Consulta con">
                   <select
                     value={schedule.vet}
                     onChange={e => setSchedule({ ...schedule, vet: e.target.value })}
                     className={inputCls}
                   >
-                    <option value="">Select vet</option>
+                    <option value="">Selecciona veterinario</option>
                     <option>Jasmine Miller</option>
                     <option>Anna Nurhalmah</option>
                     <option>Dr. James Wilson</option>
@@ -563,27 +563,27 @@ export default function Page() {
           {step === 3 && (
             <div>
               <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-4">
-                Payment
+                Método de Pago
               </h2>
 
               <div className="flex gap-4">
                 <div className="flex-1 space-y-3">
-                  <Field label="Choose Payment Method">
+                  <Field label="Selecciona Método de Pago">
                     <select className={inputCls}>
-                      <option>Credit Card</option>
-                      <option>Debit Card</option>
+                      <option>Tarjeta de Crédito</option>
+                      <option>Tarjeta de Débito</option>
                     </select>
                   </Field>
-                  <Field label="Card Name">
+                  <Field label="Nombre en la Tarjeta">
                     <input
                       value={payment.card_name}
                       onChange={e => setPayment({ ...payment, card_name: e.target.value })}
-                      placeholder="Name on card"
+                      placeholder="Nombre en la tarjeta"
                       className={inputCls}
                       required
                     />
                   </Field>
-                  <Field label="Card Number">
+                  <Field label="Número de Tarjeta">
                     <input
                       value={payment.card_number}
                       onChange={e => setPayment({ ...payment, card_number: e.target.value })}
@@ -593,11 +593,11 @@ export default function Page() {
                     />
                   </Field>
                   <div className="grid grid-cols-2 gap-3">
-                    <Field label="Expired Card">
+                    <Field label="Vencimiento">
                       <input
                         value={payment.exp}
                         onChange={e => setPayment({ ...payment, exp: e.target.value })}
-                        placeholder="MM/YY"
+                        placeholder="MM/AÑO"
                         className={inputCls}
                         required
                       />
@@ -629,7 +629,7 @@ export default function Page() {
                 onClick={() => setStep(s => s - 1)}
                 className="text-sm text-gray-400 hover:text-gray-600 flex items-center gap-1 transition-colors"
               >
-                ← Back
+                ← Atrás
               </button>
             ) : (
               <div />
@@ -641,7 +641,7 @@ export default function Page() {
                 onClick={() => setStep(s => s + 1)}
                 className="px-7 py-2.5 bg-[#1B2B5E] hover:bg-[#162449] text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
               >
-                Continue
+                Siguiente
               </button>
             ) : (
               <button
@@ -649,7 +649,7 @@ export default function Page() {
                 disabled={loading}
                 className="px-7 py-2.5 bg-[#1B2B5E] hover:bg-[#162449] text-white text-sm font-medium rounded-lg transition-colors shadow-sm disabled:opacity-50"
               >
-                {loading ? "Processing…" : "Continue"}
+                {loading ? "Procesando…" : "Finalizar y Pagar"}
               </button>
             )}
           </div>
